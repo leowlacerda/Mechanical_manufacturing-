@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142d2a">
+    <meta name="description" content="Search mechanical materials and compare source-linked BRL prices for new stock and scrap by kilogram.">
+    <title>Material Price Finder</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Material Price Finder home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Material<span class="brand-light">Index</span></span>
+      </a>
+      <span class="location">BRAZIL <span aria-hidden="true">·</span> BRL / kg</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> ENGINEERING MATERIALS · SOURCED PRICES</p>
+          <h1>Find the right metal.<br><span>Know the price per kilo.</span></h1>
+          <p class="intro">Search alloys and compare manufacturing-ready stock with scrap values. Every recorded price keeps its date and source.</p>
+        </div>
+        <div class="hero-note">
+          <span class="note-icon" aria-hidden="true">↗</span>
+          <p>Prices come from linked supplier or public listings—not made-up averages. No listings yet? Jump straight to a live web search.</p>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-label="Search material prices">
+        <label class="search-box">
+          <span aria-hidden="true" class="search-icon">⌕</span>
+          <span class="visually-hidden">Search material, alloy, grade, or form</span>
+          <input id="search" type="search" placeholder="Try aluminum, 6061, stainless, scrap…" autocomplete="off">
+          <kbd>SEARCH</kbd>
+        </label>
+        <label class="weight-box">
+          <span>WEIGHT</span>
+          <input id="weight" type="number" min="0.001" step="any" value="100" inputmode="decimal" aria-label="Weight in kilograms">
+          <b>kg</b>
+        </label>
+        <button id="clear" class="clear-button" type="button">Clear</button>
+      </section>
+
+      <section class="toolbar" aria-label="Filter results">
+        <div class="tabs" role="group" aria-label="Market type">
+          <button class="tab active" type="button" data-filter="all">All prices</button>
+          <button class="tab" type="button" data-filter="ready">Ready stock</button>
+          <button class="tab" type="button" data-filter="scrap">Scrap</button>
+        </div>
+        <div class="result-meta"><span id="result-count">Loading materials…</span><span class="meta-divider">/</span><span>Prices shown in BRL</span></div>
+      </section>
+
+      <section id="results" class="results" aria-live="polite"></section>
+      <div id="empty" class="empty-state" hidden>
+        <span class="empty-icon" aria-hidden="true">⌕</span>
+        <h2>No materials match that search</h2>
+        <p>Try a broader keyword, like “aluminum” or “steel”.</p>
+      </div>
+
+      <section class="data-tools">
+        <div>
+          <p class="eyebrow">YOUR PRICE NOTES</p>
+          <h2>Save sourced prices for next time</h2>
+          <p>Added prices are kept in this browser. Include the listing URL and date so you can verify them. Export or import a JSON file to back up or move your notes.</p>
+        </div>
+        <div class="data-actions">
+          <button id="export" class="button secondary" type="button">Export prices</button>
+          <label class="button secondary file-button">Import prices<input id="import" type="file" accept=".json,application/json"></label>
+        </div>
+      </section>
+
+      <details class="method">
+        <summary>About these prices</summary>
+        <p>This finder does not scrape listings or claim to show a live market average. Use “Find offers” to search public listings, then save an observed price with its direct source link. Price × weight is a simple material subtotal; it excludes freight, taxes, cutting, minimum order quantities, and processing.</p>
+        <p>For index-based estimates, see the project’s IBGE index updater and CLI documentation. A broad producer-price index is not a grade-specific supplier quote.</p>
+      </details>
+    </main>
+
+    <dialog id="price-dialog">
+      <form id="price-form" method="dialog">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">ADD A PRICE OBSERVATION</p><h2 id="dialog-material"></h2></div>
+          <button class="icon-button" value="cancel" aria-label="Close dialog">×</button>
+        </div>
+        <input id="form-code" type="hidden">
+        <label>Market type
+          <select id="form-market" required>
+            <option value="ready">Manufacturing-ready stock</option>
+            <option value="scrap">Scrap metal</option>
+          </select>
+        </label>
+        <label>Price per kilogram (BRL)
+          <input id="form-price" type="number" min="0.01" step="0.01" required placeholder="e.g. 28.50">
+        </label>
+        <label>Condition or offer details
+          <input id="form-condition" maxlength="160" placeholder="e.g. 6061-T6 cut plate, clean extrusion">
+        </label>
+        <label>Observed date
+          <input id="form-date" type="date" required>
+        </label>
+        <label>Source title
+          <input id="form-title" maxlength="160" required placeholder="Supplier or listing name">
+        </label>
+        <label>Direct source URL
+          <input id="form-url" type="url" required placeholder="https://…">
+        </label>
+        <p id="form-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="button secondary" value="cancel">Cancel</button>
+          <button class="button primary" id="save-price" type="submit">Save price</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer><span>MaterialIndex</span><span>Planning reference only · Verify every offer with its source</span></footer>
+  </body>
+</html>

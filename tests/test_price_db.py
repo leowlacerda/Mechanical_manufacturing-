@@ -18,14 +18,23 @@ class PriceDatabaseTests(unittest.TestCase):
         self.temp_dir.cleanup()
 
     def test_initialization_loads_catalog_and_index_mapping(self):
+        with (price_db.ROOT / "data" / "materials.csv").open(
+            newline="", encoding="utf-8"
+        ) as file:
+            catalog_count = sum(1 for _ in csv.DictReader(file))
         with price_db.connect(self.db_path) as db:
             self.assertEqual(
-                db.execute("SELECT COUNT(*) FROM materials").fetchone()[0], 22
+                db.execute("SELECT COUNT(*) FROM materials").fetchone()[0],
+                catalog_count,
             )
             self.assertEqual(
                 db.execute("SELECT COUNT(*) FROM material_index_links").fetchone()[0],
-                22,
+                catalog_count,
             )
+            aluminum = db.execute(
+                "SELECT COUNT(*) FROM materials WHERE category LIKE '%Aluminum%'"
+            ).fetchone()[0]
+            self.assertGreaterEqual(aluminum, 10)
 
     def test_import_requires_provenance_and_rejects_non_brl(self):
         csv_path = Path(self.temp_dir.name) / "quotes.csv"

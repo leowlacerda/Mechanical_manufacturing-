@@ -12,6 +12,17 @@ cast-iron-gray,Gray cast iron,Cast iron,ASTM A48 Class 30,Casting,kg
 cast-iron-ductile,Ductile cast iron,Cast iron,ASTM A536 65-45-12,Casting,kg
 aluminum-6061-bar,Aluminum alloy,Aluminum,AA 6061-T6,Round bar,kg
 aluminum-5052-sheet,Aluminum alloy,Aluminum,AA 5052-H32,Sheet,kg
+aluminum-1050-sheet,Aluminum alloy,Aluminum,AA 1050-H14,Sheet,kg
+aluminum-3003-sheet,Aluminum alloy,Aluminum,AA 3003-H14,Sheet,kg
+aluminum-5083-plate,Aluminum alloy,Aluminum,AA 5083-H111,Plate,kg
+aluminum-6063-extrusion,Aluminum alloy,Aluminum,AA 6063-T5,Extrusion,kg
+aluminum-6082-bar,Aluminum alloy,Aluminum,AA 6082-T6,Round bar,kg
+aluminum-7075-plate,Aluminum alloy,Aluminum,AA 7075-T6,Plate,kg
+aluminum-a356-casting,Aluminum alloy,Aluminum,AA A356-T6,Casting,kg
+aluminum-scrap-extrusion,Aluminum scrap,Aluminum scrap,Clean 6063 extrusion,Sorted scrap,kg
+aluminum-scrap-sheet,Aluminum scrap,Aluminum scrap,Clean sheet offcuts,Sorted scrap,kg
+aluminum-scrap-cast,Aluminum scrap,Aluminum scrap,Cast aluminum,Sorted scrap,kg
+aluminum-scrap-mixed,Aluminum scrap,Aluminum scrap,Mixed aluminum,Unsorted scrap,kg
 copper-c110,Electrical copper,Copper,ASTM C11000,Bar or plate,kg
 brass-c360,Free-machining brass,Copper alloy,ASTM C36000,Round bar,kg
 titanium-grade-2,Commercially pure titanium,Non-ferrous metal,ASTM Grade 2,Plate,kg

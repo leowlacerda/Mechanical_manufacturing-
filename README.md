@@ -5,6 +5,25 @@ observations, and index-adjusted planning estimates. The starter catalog targets
 Brazil and BRL. It contains material definitions, not invented market prices:
 add supplier or published-price observations before asking for adjusted prices.
 
+## Search prices by alloy and weight
+
+Open the [Material Price Finder](https://leowlacerda.github.io/Mechanical_manufacturing-/)
+to search by keyword (for example `aluminum`, `6061`, or `scrap`), compare
+ready-stock and scrap listings, and calculate a material subtotal for a weight
+in kilograms. Aluminum entries include common wrought and casting alloys as
+well as sorted scrap conditions.
+
+The finder links to public web searches when it has no saved quote. Record
+prices only after checking a supplier or listing, and save its direct URL,
+observation date, condition, and BRL/kg price. Saved observations stay in that
+browser; export/import the JSON backup to move them between browsers. No live
+supplier prices are prefilled, and the finder does not scrape listings or claim
+that search results are verified quotes.
+
+For prices you want to share with everyone, add their source-backed observations
+to the repository database or publish a catalog update. The finder deliberately
+keeps browser notes separate from the shared catalog.
+
 ## What the index adjustment means
 
 The starter public series is IBGE's national Producer Price Index (IPP), fetched
@@ -68,5 +87,6 @@ exists. Store the series' source, units, and SIDRA query in `price_indexes`.
 - `material_index_links`: the index to use for each material.
 
 The schema is in `schema.sql`; starter catalog records are in
-`data/materials.csv`. `python3 -m unittest discover -s tests` runs the focused
-tests.
+`data/materials.csv`. Run `python3 build_site.py` to prepare the static catalog,
+then `python3 -m http.server 8000 --directory site` to preview the finder
+locally. `python3 -m unittest discover -s tests` runs the focused tests.
