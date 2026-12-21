@@ -1,0 +1,23 @@
+code,name,category,grade,form,unit
+steel-a36-plate,Carbon steel plate,Steel,ASTM A36,Plate,kg
+steel-a36-bar,Carbon steel bar,Steel,ASTM A36,Round bar,kg
+steel-1020-bar,Low-carbon steel,Steel,AISI 1020,Round bar,kg
+steel-1045-bar,Medium-carbon steel,Steel,AISI 1045,Round bar,kg
+steel-4140-bar,Alloy steel,Steel,AISI 4140,Round bar,kg
+steel-d2-tool,Tool steel,Steel,AISI D2,Round bar,kg
+stainless-304-sheet,Stainless steel sheet,Stainless steel,AISI 304,Sheet,kg
+stainless-316-plate,Stainless steel plate,Stainless steel,AISI 316,Plate,kg
+stainless-430-sheet,Ferritic stainless sheet,Stainless steel,AISI 430,Sheet,kg
+cast-iron-gray,Gray cast iron,Cast iron,ASTM A48 Class 30,Casting,kg
+cast-iron-ductile,Ductile cast iron,Cast iron,ASTM A536 65-45-12,Casting,kg
+aluminum-6061-bar,Aluminum alloy,Aluminum,AA 6061-T6,Round bar,kg
+aluminum-5052-sheet,Aluminum alloy,Aluminum,AA 5052-H32,Sheet,kg
+copper-c110,Electrical copper,Copper,ASTM C11000,Bar or plate,kg
+brass-c360,Free-machining brass,Copper alloy,ASTM C36000,Round bar,kg
+titanium-grade-2,Commercially pure titanium,Non-ferrous metal,ASTM Grade 2,Plate,kg
+hdpe-sheet,High-density polyethylene,Engineering polymer,HDPE,Sheet,kg
+nylon-pa6,Nylon,Engineering polymer,PA6,Rod,kg
+pom-sheet,Acetal,Engineering polymer,POM-C,Sheet,kg
+ptfe-rod,Polytetrafluoroethylene,Engineering polymer,PTFE,Rod,kg
+pvc-pipe,PVC,Engineering polymer,PVC-U,Pipe,m
+epdm-sheet,EPDM rubber,Elastomer,EPDM,Sheet,kg
