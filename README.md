@@ -7,11 +7,16 @@ add supplier or published-price observations before asking for adjusted prices.
 
 ## Search prices by alloy and weight
 
-Open the [Material Price Finder](https://leowlacerda.github.io/Mechanical_manufacturing-/)
+Once GitHub Pages is enabled, open the [Material Price Finder](https://leowlacerda.github.io/Mechanical_manufacturing-/)
 to search by keyword (for example `aluminum`, `6061`, or `scrap`), compare
 ready-stock and scrap listings, and calculate a material subtotal for a weight
 in kilograms. Aluminum entries include common wrought and casting alloys as
 well as sorted scrap conditions.
+
+To publish it the first time, set the repository's [Pages source to GitHub
+Actions](https://github.com/leowlacerda/Mechanical_manufacturing-/settings/pages),
+then run **Publish material price finder** from the Actions tab. Later catalog
+and page updates deploy automatically when pushed to `main`.
 
 The finder links to public web searches when it has no saved quote. Record
 prices only after checking a supplier or listing, and save its direct URL,
